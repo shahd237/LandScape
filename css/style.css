@@ -1,0 +1,447 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+
+/* ===== Navbar Container ===== */
+.navbar {
+  background: linear-gradient(to right, #0e6ba8, #2e8a57); /* الأزرق + الأخضر */
+  padding: 12px 20px !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  z-index: 9999;
+  transition: 0.3s ease-in-out;
+}
+
+/* ===== Logo & Brand ===== */
+.navbar-brand {
+  font-size: 24px;
+  font-weight: bold;
+  color: #fff !important;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar-brand img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  object-fit: cover;
+  animation: fadeIn 1s ease;
+}
+
+.navbar-brand p {
+  margin: 0;
+  color: #e9f7ff !important;
+  font-size: 18px !important;
+  font-weight: 400;
+}
+
+/* اللوجو */
+/* Logo Size */
+.navbar-brand img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Mobile: logo صغير شوية */
+@media (max-width: 768px) {
+  .navbar-brand img {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+
+/* نص صغير تحت اسم الشركة */
+.navbar-brand p {
+  font-size: 20px;       /* حجم صغير */
+  margin: 0;                /* بدون مسافات خارجية */
+  line-height: 1;           /* يحافظ على توازن الارتفاع */
+  opacity: 0.8;             /* شفاف شويه */
+  font-weight: 400;         /* خفيف */
+}
+
+/* ===== Navbar Links ===== */
+.nav-link {
+  color: #fff !important;
+  font-size: 18px;
+  font-weight: 500;
+  margin-right: 10px;
+  transition: 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #f0f9ff !important;
+  transform: translateY(-3px);
+}
+
+/* ===== Mobile View ===== */
+@media (max-width: 992px) {
+  .navbar-brand {
+    text-align: center;
+    width: 100%;
+  }
+
+  .navbar-nav {
+    text-align: center;
+  }
+
+  .nav-link {
+    margin: 10px 0;
+  }
+}
+
+/* ===== Animation (Logo + Navbar Fade) ===== */
+@keyframes fadeIn {
+  0% { opacity: 0; transform: scale(0.7); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+
+/* ======== Section Home ======== */
+.home {
+  position: relative;
+  width: 100%;
+  height: 100vh; /* تملأ الشاشة كلها */
+  overflow: hidden;
+}
+
+/* ======== Full Screen Images ======== */
+.home .carousel-item img {
+  width: 100%;
+  height: 100vh;        /* تاخد طول الشاشة كله */
+  object-fit: cover;    /* تملأ بدون فراغات وتبان كاملة قدر الإمكان */
+  object-position: center;
+ animation: fadeSlide 0.8s ease-in-out;
+}
+
+/* ======== Overlay ======== */
+.home::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.15); /* لون خفيف يوضح الصورة */
+  z-index: 5;
+}
+
+/* خلي السلايدر فوق الـ overlay */
+.carousel-inner,
+.carousel-item {
+  position: relative;
+  z-index: 10;
+}
+
+/* ======== Animation ======== */
+@keyframes fadeSlide {
+  0% {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+/* RESPONSIVE */
+@media (max-width: 992px) {
+  .custom-caption {
+    bottom: 15%;
+  }
+
+  .custom-caption h1 {
+    font-size: 34px;
+  }
+
+  .custom-caption p {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 768px) {
+  .custom-caption {
+    bottom: 12%;
+  }
+
+  .custom-caption h1 {
+    font-size: 28px;
+  }
+
+  .custom-caption p {
+    font-size: 16px;
+  }
+
+  .btn-group .btn {
+    padding: 8px 18px;
+    font-size: 14px;
+  }
+}
+
+/* موبايل صغير جدًا */
+@media (max-width: 480px) {
+  .custom-caption {
+    bottom: 10%;
+    padding: 0 10px;
+  }
+
+  .custom-caption h1 {
+    font-size: 22px;
+  }
+
+  .custom-caption p {
+    font-size: 14px;
+  }
+
+  .btn-group .btn {
+    padding: 6px 14px;
+    font-size: 13px;
+  }
+}
+
+
+
+/* Overlay Text */
+.carousel-caption {
+  position: absolute;
+  top: 60%;
+  /* left: 60%; */
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  color: #fff;
+  text-shadow: 0 3px 10px rgba(0,0,0,0.6);
+  animation: fadeInUp 1s ease;
+}
+
+.carousel-caption h1 {
+  font-size: 48px;
+  font-weight: 700;
+}
+
+.carousel-caption p {
+  font-size: 20px;
+  max-width: 600px;
+  margin: 15px 0 0;
+}
+
+/* Buttons */
+.carousel-caption .btn {
+  margin: 0 10px;
+  transition: 0.3s ease;
+}
+
+/* .carousel-caption .btn:hover {
+  transform: translateY(-3px);
+} */
+
+/* ===== Animation ===== */
+/* @keyframes fadeInUp {
+  0% { opacity:0; transform: translateY(20px); }
+  100% { opacity:1; transform: translateY(0); }
+} */
+
+/* ===== Responsive ===== */
+@media (max-width: 992px) {
+  .carousel-caption h1 {
+    font-size: 36px;
+  }
+  .carousel-caption p {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 576px) {
+  .carousel-caption h1 {
+    font-size: 28px;
+  }
+  .carousel-caption p {
+    font-size: 14px;
+  }
+}
+
+
+/* Section من نحن */
+.about {
+  padding: 80px 20px;
+  background: linear-gradient(135deg, #e3f2fd, #ffffff); /* لون هادئ وجذاب */
+}
+
+/* نص العنوان */
+.about .body-title h2 {
+  font-size: 2.5rem;
+  color: #007bff; /* أزرق هادئ للنص */
+  position: relative;
+  display: inline-block;
+  animation: slideIn 1s ease-out;
+}
+
+/* تحريك الإيموجي */
+.about .wave {
+  display: inline-block;
+  animation: waveAnimation 1.5s infinite;
+}
+
+/* النص الفقرة */
+.about .body-title p {
+  font-size: 1rem;
+  color: #555;
+  line-height: 1.6;
+  margin-top: 15px;
+  opacity: 0;
+  animation: fadeInText 1.5s forwards;
+  animation-delay: 0.5s;
+}
+
+/* تحريك العنوان */
+@keyframes slideIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* حركة الإيموجي */
+@keyframes waveAnimation {
+  0% { transform: rotate(0deg); }
+  15% { transform: rotate(14deg); }
+  30% { transform: rotate(-8deg); }
+  45% { transform: rotate(14deg); }
+  60% { transform: rotate(-4deg); }
+  75% { transform: rotate(10deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* ظهور الفقرة تدريجيًا */
+@keyframes fadeInText {
+  to { opacity: 1; }
+}
+.who {
+  background: linear-gradient(135deg, #f0f4ff, #e6e9ff);
+  padding: 60px 20px;
+  border-radius: 15px;
+  animation: fadeIn 1s ease-in-out;
+}
+
+.who .body-title h2 {
+  color: #2c2c54;
+}
+
+.who p {
+  color: #555;
+  font-size: 18px;
+}
+
+.who-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+
+
+
+/* ===== About Section ===== */
+.services-section {
+  background: linear-gradient(135deg, #0e6ba8, #2e8a57);
+  color: #fff;
+}
+
+.services-section .section-title {
+  font-size: 36px;
+  font-weight: 700;
+  animation: fadeInDown 1s ease;
+}
+
+.services-section .section-subtitle {
+  font-size: 18px;
+  margin-top: 10px;
+  animation: fadeInUp 1s ease;
+}
+
+.services-card {
+  background: rgba(255,255,255,0.05);
+  border-radius: 15px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.services-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.services-card h3 {
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.services-card ul {
+  padding-left: 20px;
+  list-style-type: disc;
+}
+
+.services-card li {
+  margin-bottom: 8px;
+}
+
+/* ===== Landscape Cards ===== */
+.landscape-card {
+  background: rgba(255,255,255,0.05);
+  border-radius: 15px;
+  padding: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.landscape-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.landscape-card h5 {
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.landscape-card i {
+  color: #f0f9ff;
+}
+
+/* ===== Animations ===== */
+/* @keyframes fadeInDown {
+  0% { opacity: 0; transform: translateY(-20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+} */
+
+/* ===== Responsive ===== */
+@media (max-width: 992px) {
+  .services-section .section-title {
+    font-size: 28px;
+  }
+  .services-section .section-subtitle {
+    font-size: 16px;
+  }
+}
+@media (max-width: 576px) {
+  .services-section .section-title {
+    font-size: 24px;
+  }
+  .services-section .section-subtitle {
+    font-size: 14px;
+  }
+}
